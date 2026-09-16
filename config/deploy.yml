@@ -4,7 +4,7 @@ image: ayoubsourrakh/facturini
 
 servers:
   web:
-    - 51.15.98.213
+    - 51.158.179.54
 
 proxy:
   ssl: true
@@ -44,7 +44,7 @@ builder:
 accessories:
   db:
     image: postgres:17
-    host: 51.15.98.213
+    host: 51.158.179.54
     port: "127.0.0.1:5432:5432"
     env:
       clear:
@@ -54,3 +54,4 @@ accessories:
         - POSTGRES_PASSWORD
     directories:
       - data:/var/lib/postgresql/data
+    cmd: "-c shared_buffers=128MB -c effective_cache_size=256MB -c maintenance_work_mem=32MB -c work_mem=4MB -c max_connections=50"
